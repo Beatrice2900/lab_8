@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" prefWidth="560" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="controller.FriendsController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label fx:id="labelUser" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+    <Label text="Friends"/>
+    <TableView fx:id="tableViewFriends" prefHeight="150">
+        <columns>
+            <TableColumn fx:id="tableColumnFriendId" text="Id" prefWidth="60"/>
+            <TableColumn fx:id="tableColumnFriendFirstName" text="First name" prefWidth="240"/>
+            <TableColumn fx:id="tableColumnFriendLastName" text="Last name" prefWidth="240"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10">
+        <Button fx:id="buttonPreviousFriends" text="Previous" onAction="#handlePreviousFriends"/>
+        <Label fx:id="labelFriendsPage" text="Pagina 1 din 1"/>
+        <Button fx:id="buttonNextFriends" text="Next" onAction="#handleNextFriends"/>
+    </HBox>
+
+    <Label text="Received requests"/>
+    <TableView fx:id="tableViewRequests" prefHeight="150">
+        <columns>
+            <TableColumn fx:id="tableColumnRequestFrom" text="From (id)" prefWidth="100"/>
+            <TableColumn fx:id="tableColumnRequestDate" text="Date" prefWidth="260"/>
+            <TableColumn fx:id="tableColumnRequestStatus" text="Status" prefWidth="180"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10">
+        <Button text="Accept" onAction="#handleAccept"/>
+        <Button text="Reject" onAction="#handleReject"/>
+    </HBox>
+
+    <Label text="Send a friend request to:"/>
+    <HBox spacing="10">
+        <ComboBox fx:id="comboBoxUsers" prefWidth="250"/>
+        <Button text="Send request" onAction="#handleSend"/>
+    </HBox>
+</VBox>

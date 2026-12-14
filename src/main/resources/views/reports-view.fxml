@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="680" prefHeight="500" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ReportsController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label fx:id="labelUser" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+
+            <!-- R1: history between two dates -->
+            <Tab text="History">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="From:"/>
+                        <DatePicker fx:id="datePickerFrom"/>
+                        <Label text="To:"/>
+                        <DatePicker fx:id="datePickerTo"/>
+                        <Button text="Show" onAction="#handleShowHistory"/>
+                    </HBox>
+                    <TableView fx:id="tableViewHistory" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="tableColumnHistoryDate" text="Date" prefWidth="200"/>
+                            <TableColumn fx:id="tableColumnHistoryType" text="Type" prefWidth="140"/>
+                            <TableColumn fx:id="tableColumnHistoryUser" text="User" prefWidth="170"/>
+                            <TableColumn fx:id="tableColumnHistoryStatus" text="Status" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- R2: top N users by number of friends -->
+            <Tab text="Top users">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Top:"/>
+                        <Spinner fx:id="spinnerTopN" min="1" max="100" initialValue="3" editable="true"
+                                 prefWidth="80"/>
+                        <Button text="Show" onAction="#handleShowTop"/>
+                    </HBox>
+                    <TableView fx:id="tableViewTop" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="tableColumnTopPlace" text="#" prefWidth="60"/>
+                            <TableColumn fx:id="tableColumnTopUser" text="User" prefWidth="300"/>
+                            <TableColumn fx:id="tableColumnTopFriends" text="Friends" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- R3: friend suggestions -->
+            <Tab text="Suggestions">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="Show suggestions" onAction="#handleShowSuggestions"/>
+                    </HBox>
+                    <TableView fx:id="tableViewSuggestions" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="tableColumnSuggestionUser" text="Suggested user" prefWidth="300"/>
+                            <TableColumn fx:id="tableColumnSuggestionCommon" text="Common friends" prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- R4: statistics -->
+            <Tab text="Statistics">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="Show statistics" onAction="#handleShowStatistics"/>
+                    </HBox>
+                    <HBox spacing="10" VBox.vgrow="ALWAYS">
+                        <PieChart fx:id="pieChartRequests" title="Requests by status" HBox.hgrow="ALWAYS"/>
+                        <BarChart fx:id="barChartMonths" title="New friendships per month" legendVisible="false"
+                                  HBox.hgrow="ALWAYS">
+                            <xAxis>
+                                <CategoryAxis label="Month"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Friendships"/>
+                            </yAxis>
+                        </BarChart>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </tabs>
+    </TabPane>
+</VBox>

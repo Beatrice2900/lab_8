@@ -1,0 +1,12 @@
+module:socialnetwork
+app
+controller
+domain.entities
+domain.exceptions
+domain.reports
+domain.validators
+repository
+service
+ui
+util.paging
+utils.observer
